@@ -1,0 +1,58 @@
+students={}
+def add_student():
+    name=input("Enter your name:")
+    marks=[]
+    for i in range(3):
+        mark =int(input("Enter your mark: "))
+        marks.append(mark)
+    students[name]=marks
+    print("Student added successfully")
+def view_student():
+    for name in students:
+        marks=students[name]
+        total=marks[0]+marks[1]+marks[2]
+        average=total/3
+        print("Name:",name)
+        print("Marks",marks)
+        print("Average:",round(average,2))
+def search_student():
+    name=input("Enter name of the student should be searched:")
+    if name in students:
+        marks=students[name]
+        total=marks[0]+marks[1]+marks[2]
+        average=total/3
+        print("Name:",name)
+        print("Marks",marks)
+        print("Average:",round(average,2))
+    else:
+        print("Not found")
+def delete_student():
+     name=input("Enter name of the student should be deleted:") 
+     if name in students:
+         del students[name]
+         print("Successfully name deleted!")
+     else:
+        print("Student not found!")
+    
+while True:
+    print("*** Welcome to result Management System***")
+    print("1.Add students")
+    print("2.View students")
+    print("3.Search student")
+    print("4.Delete student")
+    print("5.Exit")
+    
+    choice=input("Enter your choice:")
+    if choice=='1':
+       add_student()
+    elif choice=='2':
+        view_student()
+    elif choice=='3':
+        search_student()
+    elif choice=='4':
+        delete_student()
+    elif choice=='5':
+        print("Exiting program...")
+        break
+    else:
+        print("Invalid choice Try again")
